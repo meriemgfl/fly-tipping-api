@@ -12,7 +12,7 @@ class StoreWardRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,8 @@ class StoreWardRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => ['required', 'string', 'max:255', 'unique:wards,name'],
+            'slug' => ['sometimes', 'string', 'max:255', 'alpha_dash', 'unique:wards,slug'],
         ];
     }
 }

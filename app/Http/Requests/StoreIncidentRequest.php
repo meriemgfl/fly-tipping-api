@@ -12,7 +12,7 @@ class StoreIncidentRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,13 @@ class StoreIncidentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'category_id'      => ['required', 'uuid', 'exists:categories,id'],
+            'reference_number' => ['required', 'string', 'max:50', 'unique:incidents,reference_number'],
+            'product'          => ['sometimes', 'string', 'max:100'],
+            'is_public'        => ['sometimes', 'boolean'],
+            'reported_at'      => ['required', 'date'],
+            'easting'          => ['required', 'numeric'],
+            'northing'         => ['required', 'numeric'],
         ];
     }
 }

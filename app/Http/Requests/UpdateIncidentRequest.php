@@ -23,7 +23,17 @@ class UpdateIncidentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'category_id'      => ['sometimes', 'uuid', 'exists:categories,id'],
+            'reference_number' => [
+                'sometimes', 'string', 'max:50',
+                Rule::unique('incidents', 'reference_number')->ignore($this->route('incident')),
+            ],
+            'product'          => ['sometimes', 'string', 'max:100'],
+            'is_public'        => ['sometimes', 'boolean'],
+            'reported_at'      => ['sometimes', 'date'],
+            'easting'          => ['sometimes', 'numeric'],
+            'northing'         => ['sometimes', 'numeric'],
+   
         ];
     }
 }
